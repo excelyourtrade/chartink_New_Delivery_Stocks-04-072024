@@ -10,10 +10,11 @@ RUN apt-get update && apt-get install -y \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY chartink_monitor.py .
+COPY NewDeliveryStocks04072024.py .
 
 # Set timezone
 ENV TZ=Asia/Kolkata
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
-CMD ["python", "chartink_monitor.py"]
+CMD ["python", "NewDeliveryStocks04072024.py"]
+
